@@ -34,6 +34,8 @@ $shareImage = absolute_url($meta['image'] ?? '/assets/img/hero.png');
 <?php endif ?>
   <meta name="twitter:image" content="<?= e($shareImage) ?>">
 <?php require __DIR__ . '/partials/head-assets.php' ?>
+<?php if ($meta['page'] === 'bots'): ?>  <link rel="stylesheet" href="<?= e(asset('bots.css')) ?>">
+<?php endif ?>
 <?php
 $ldFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG;
 $ld = null;
@@ -71,6 +73,9 @@ if ($ld !== null): ?>
 <script src="<?= e(asset('site.js')) ?>" defer></script>
 <?php if ($meta['page'] === 'team'): ?>
 <script src="<?= e(asset('team.js')) ?>" defer></script>
+<?php endif ?>
+<?php if ($meta['page'] === 'bots'): ?>
+<script src="<?= e(asset('bots.js')) ?>" defer></script>
 <?php endif ?>
 <?php if (in_array($meta['page'], ['templates', 'template'], true)): ?>
 <script src="<?= e(asset('templates.js')) ?>" defer></script>
