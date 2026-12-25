@@ -16,15 +16,38 @@ $dq = fn(string $m, string $p, array $post = [], array $q = [], string $ip = '20
 $dg = fn(string $p, array $q = [], string $ip = '203.0.113.30') => Pixelite\handle($dq('GET', $p, [], $q, $ip, ['REQUEST_URI' => $p . ($q ? '?' . http_build_query($q) : '')]));
 $_SESSION = [];
 
-$routes = ['', 'pricing', 'process', 'contact', 'team', 'careers', 'privacy', 'cookies', 'terms', 'order', 'templates', 'templates/lumora', 'templates/asterform', 'login', 'register', 'portfolio'];
+$routes = ['', 'pricing', 'services', 'process', 'contact', 'team', 'careers', 'privacy', 'cookies', 'terms', 'order', 'templates', 'templates/lumora', 'templates/asterform', 'login', 'register', 'portfolio'];
 $noindex = ['login', 'register', 'portfolio'];
 Design::set('new');
 foreach (I18n::LOCALES as $lg) {
     $b = $dg("/$lg/telegram-bots")->body;
-    check("new design telegram-bots ($lg): TeleManager+ (one h1, 12 feature groups, 70+ tagged arguments, six desktop tabs, three price cards with billing lines, facts), no inline style or script, no placeholder for hosting", substr_count($b, '<h1') === 1 && str_contains($b, 'TeleManager<span>+</span>') && substr_count($b, 'class="tm-arg ') >= 70 && substr_count($b, 'class="tm-ph"') >= 30 && substr_count($b, 'role="tabpanel"') === 6 && substr_count($b, '<section id="') >= 12 && substr_count($b, 'data-bot-price=') === 3 && substr_count($b, 'class="bill"') === 2 && substr_count($b, 'class="bfact"') === 4 && str_contains($b, '/assets/bots.css') && str_contains($b, '/assets/bots.js') && !str_contains($b, ' style="') && !preg_match('#<script(?![^>]*\bsrc=)[^>]*>(?!\s*</script>)(?![^<]*application/ld\+json)#', preg_replace('#<script type="application/ld\+json">.*?</script>#s', '', $b)) && !str_contains($b, 'to be completed by the owner'));
+    $f = $dg("/$lg/telegram-bots/features")->body;
+    $clean = fn(string $h) => !str_contains($h, ' style="') && !preg_match('#<script(?![^>]*\bsrc=)[^>]*>(?!\s*</script>)#', preg_replace('#<script type="application/ld\+json">.*?</script>#s', '', $h)) && !str_contains($h, 'to be completed by the owner');
+    check("new design telegram-bots ($lg): overview is short and buyer-facing (one h1, six salon types, price in the hero, five screen tabs, two phone carousels, no feature lists)", substr_count($b, '<h1') === 1 && substr_count($b, 'href="/' . $lg . '/telegram-bots/barbers"') >= 1 && substr_count($b, 'class="tm-who__label"') === 1 && str_contains($b, 'class="tm-price"') && substr_count($b, 'role="tabpanel"') === 5 && substr_count($b, ' data-tm-car') === 2 && substr_count($b, 'class="tm-arg ') === 0 && substr_count($b, 'data-bot-price=') === 3 && substr_count($b, 'class="bill"') === 2 && substr_count($b, 'class="tm-opt"') === 6 && str_contains($b, 'class="tm-calc__example"') === Pixelite\BotCalculator::config()['example'] && $clean($b));
+    check("new design telegram-bots ($lg): the features page holds the full list (12 groups, 70+ tagged arguments, nine desktop tabs)", substr_count($f, '<h1') === 1 && substr_count($f, 'class="tm-arg ') >= 70 && substr_count($f, 'class="tm-ph"') >= 28 && substr_count($f, 'role="tabpanel"') === 9 && substr_count($f, '<section id="') >= 12 && substr_count($f, 'class="bfact"') === 4 && $clean($f));
+    foreach (array_keys(json_decode((string) file_get_contents(\Pixelite\Paths::root('config/bots-trades.json')), true)) as $tr) {
+        $h = $dg("/$lg/telegram-bots/$tr")->body;
+        preg_match_all('#/assets/(bots-tm/t/[a-z]+/[a-z]+/[a-z-]+\.webp)#', $h, $m);
+        $own = $m[1] !== [] && array_filter($m[1], fn(string $x) => !str_starts_with($x, "bots-tm/t/$tr/") || !is_file(\Pixelite\Paths::publicDir() . '/assets/' . $x)) === [];
+        check("new design telegram-bots/$tr ($lg): own heading, canonical and only its own screenshots, all present", substr_count($h, '<h1') === 1 && str_contains($h, 'rel="canonical" href="https://pixelite.cz/' . $lg . '/telegram-bots/' . $tr . '"') && $own && $clean($h));
+    }
+    check("new design telegram-bots ($lg): an unknown salon type is 404", $dg("/$lg/telegram-bots/nope")->status === 404);
+    check("new design telegram-bots ($lg): every salon type has complete texts in this language", (function () use ($lg) { foreach (json_decode((string) file_get_contents(\Pixelite\Paths::root('config/bots-trades.json')), true) as $t) { if (trim($t['name'][$lg] ?? '') === '' || trim($t['h1'][$lg] ?? '') === '' || trim($t['lead'][$lg] ?? '') === '' || count($t['moments'][$lg] ?? []) !== 3) { return false; } } $H = require \Pixelite\Paths::root('config/bots-home.php'); return array_keys(\Pixelite\I18n::flatten($H['en'])) === array_keys(\Pixelite\I18n::flatten($H[$lg])); })());
     check("new design telegram-bots ($lg): every TeleManager+ copy file has the same shape in all four languages and no empty text", (function () use ($lg) { $en = \Pixelite\I18n::flatten(require \Pixelite\Paths::root('config/bots-tm/en.php')); $x = \Pixelite\I18n::flatten(require \Pixelite\Paths::root("config/bots-tm/$lg.php")); if (array_keys($en) !== array_keys($x)) { return false; } foreach ($x as $v) { if (is_string($v) && trim($v) === '') { return false; } } return true; })());
 }
 check('Design: new is the default, legacy the alternate', Design::default() === 'new' && Design::alternate() === 'legacy' && Design::prefix() === '' && Design::prefix('legacy') === '/legacy');
+$smNew = $dg('/sitemap.xml')->body;
+$botTitles = []; $botDescs = [];
+foreach (I18n::LOCALES as $lg) {
+    foreach (['telegram-bots', 'telegram-bots/features', 'telegram-bots/lashes', 'telegram-bots/hair', 'telegram-bots/barbers', 'telegram-bots/nails', 'telegram-bots/cosmetics', 'telegram-bots/massage'] as $pg) {
+        $h = $dg("/$lg/$pg")->body;
+        preg_match('#<title>(.*?)</title>#s', $h, $tt); preg_match('#name="description" content="(.*?)"#', $h, $dd);
+        $botTitles[] = $tt[1] ?? ''; $botDescs[] = $dd[1] ?? '';
+        check("seo new $lg/$pg: canonical, x-default, indexable, one JSON-LD block, in the sitemap", str_contains($h, "rel=\"canonical\" href=\"https://pixelite.cz/$lg/$pg\"") && str_contains($h, "hreflang=\"x-default\" href=\"https://pixelite.cz/en/$pg\"") && str_contains($h, 'content="index,follow"') && substr_count($h, 'application/ld+json') === 1 && str_contains($smNew, "<loc>https://pixelite.cz/$lg/$pg</loc>"));
+    }
+}
+check('seo new: bot page titles and descriptions are unique', count(array_unique($botTitles)) === count($botTitles) && count(array_unique($botDescs)) === count($botDescs));
+check('legacy design: salon pages redirect to its one bots page', (function () use ($dg) { $r = $dg('/legacy/en/telegram-bots/hair'); return $r->status === 302; })());
 foreach (I18n::LOCALES as $lg) {
     $bad = [];
     foreach ($routes as $pg) {

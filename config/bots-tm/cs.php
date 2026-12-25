@@ -24,6 +24,7 @@ return [
         'staff2' => 'Zobrazí se od 2 lidí',
         'loc2' => 'Zobrazí se od 2 poboček',
         'ai' => 'Vyžaduje AI klíč',
+        'new' => 'Novinka, zatím neověřeno v provozu',
         'bank' => 'Vyžaduje token banky',
     ],
     'legend' => [
@@ -757,7 +758,7 @@ return [
     'desk' => [
         'eyebrow' => 'Desktopová administrace',
         'title' => 'Stejná aplikace,|v plné velikosti',
-        'lead' => 'Od šířky 900 px se administrace změní na plovoucí postranní panel se všemi oblastmi, takže recepce může řídit den na počítači. Klienti mají vždy mobilní rozložení.',
+        'lead' => 'Na počítači má správa všechny části v postranním panelu, takže den můžete řídit z recepce. Klienti vždy vidí podobu pro telefon.',
         'label' => 'Obrazovky pro počítač',
         'items' => [
             [
@@ -769,6 +770,21 @@ return [
                 'img' => 'd-calendar',
                 'label' => 'Kalendář',
                 'cap' => 'Jeden sloupec na člena týmu. Mřížka se posouvá uvnitř stránky a končí tam, kde panel.',
+            ],
+            [
+                'img' => 'l-orders',
+                'label' => 'Objednávky',
+                'cap' => 'Všechny objednávky: co je zaplaceno, co zbývá a co se má vrátit.',
+            ],
+            [
+                'img' => 'l-clients',
+                'label' => 'Klienti',
+                'cap' => 'Seznam klientů s kontakty, počtem návštěv a poslední návštěvou.',
+            ],
+            [
+                'img' => 'l-equipment',
+                'label' => 'Sklad',
+                'cap' => 'Zásoby a vybavení, u každé věci stav a kód štítku.',
             ],
             [
                 'img' => 'd-settings',
@@ -930,7 +946,7 @@ return [
             ],
             [
                 'b' => 'Není to pokladna',
-                't' => 'PDF doklady se vystavují, ale aplikace není pokladna a nemá EET. Objednávání u dodavatelů zůstává ruční: objednáváte vy.',
+                't' => 'PDF doklady se vystavují, ale aplikace není pokladna a nemá EET. Objednávání u dodavatelů zůstává ruční: objednáváte vy. Pokud musíte od 1. ledna 2027 evidovat tržby v EET 2.0, potřebujete samostatnou pokladnu.',
             ],
             [
                 'b' => 'Žádná kamera pro čárové kódy na iPhonu',
@@ -947,4 +963,234 @@ return [
         ],
     ],
     'note' => 'Všechny obrazovky jsou ukázkové studio se syntetickými daty, zobrazené anglicky.',
+    'present' => [
+        'menu_label' => 'Funkce',
+        'menu' => [
+            [
+                'title' => 'Rezervace',
+                'links' => [
+                    [
+                        'id' => 'clients',
+                        'label' => 'Rezervace v Telegramu',
+                    ],
+                    [
+                        'id' => 'visit',
+                        'label' => 'Připomínky a návraty',
+                    ],
+                    [
+                        'id' => 'website',
+                        'label' => 'Rezervace z webu',
+                    ],
+                ],
+            ],
+            [
+                'title' => 'Tým a kalendář',
+                'links' => [
+                    [
+                        'id' => 'owner',
+                        'label' => 'Kalendář a přehled dne',
+                    ],
+                    [
+                        'id' => 'team',
+                        'label' => 'Tým, služby, pobočky',
+                    ],
+                    [
+                        'id' => 'ops',
+                        'label' => 'Úkoly a kontrolní seznamy',
+                    ],
+                ],
+            ],
+            [
+                'title' => 'Peníze a klienti',
+                'links' => [
+                    [
+                        'id' => 'money',
+                        'label' => 'Platby a doklady',
+                    ],
+                    [
+                        'id' => 'crm',
+                        'label' => 'Karty klientů',
+                    ],
+                    [
+                        'id' => 'inventory',
+                        'label' => 'Sklad a zásoby',
+                    ],
+                ],
+            ],
+            [
+                'title' => 'Růst',
+                'links' => [
+                    [
+                        'id' => 'ai',
+                        'label' => 'AI asistent',
+                    ],
+                    [
+                        'id' => 'social',
+                        'label' => 'Příspěvky na sítě',
+                    ],
+                    [
+                        'id' => 'price',
+                        'label' => 'Kalkulačka ceny',
+                    ],
+                ],
+            ],
+        ],
+        'trades' => [
+            'title' => 'Pro podniky, které stojí na objednávkách',
+            'note' => 'Vzorové řešení je řasové studio. Váš bot dostane vaše služby a jen části, které potřebujete.',
+            'items' => [
+                'Řasy a obočí',
+                'Kadeřnictví',
+                'Barbershopy',
+                'Nehtová studia',
+                'Kosmetika',
+                'Masáže',
+            ],
+        ],
+        'tour' => [
+            'title' => 'Podívejte se v telefonu', 'lead' => 'Vyberte část a obrazovka se změní.', 'pause' => 'Pozastavit', 'play' => 'Spustit',
+            'items' => [
+                ['img' => 'c-slots', 'label' => 'Rezervace', 'text' => 'Klient si vybere službu, den a volný čas.'],
+                ['img' => 'a-today', 'label' => 'Dnes', 'text' => 'Den na jeden pohled: návštěvy, hotovost, žádosti, které čekají.'],
+                ['img' => 'a-calendar', 'label' => 'Kalendář', 'text' => 'Celý tým v jednom denním přehledu.'],
+                ['img' => 'c-card', 'label' => 'Karta klienta', 'text' => 'Vlastní karta klienta s platbami a poukazy.'],
+                ['img' => 'p-payments', 'label' => 'Platby', 'text' => 'Převody ke kontrole a peníze k vrácení.'],
+                ['img' => 'p-finance', 'label' => 'Finance', 'text' => 'Co se vydělalo, co není zaplaceno a co dlužíte.'],
+                ['img' => 'p-tasks', 'label' => 'Úkoly', 'text' => 'Úkoly týmu s termínem a odpovědnou osobou.'],
+                ['img' => 'p-reviews', 'label' => 'Recenze', 'text' => 'Hodnocení a komentáře od klientů.'],
+            ],
+        ],
+        'cards' => [
+            [
+                'id' => 'owner',
+                'img' => 'd-calendar',
+                'shape' => 'wide',
+                'title' => 'Rezervace a kalendář',
+                'text' => 'Klienti se objednají sami a celý tým je v jednom kalendáři.',
+            ],
+            [
+                'id' => 'money',
+                'img' => 'l-orders',
+                'shape' => 'wide',
+                'title' => 'Platby a zakázky',
+                'text' => 'Vidíte, co je zaplaceno, co chybí a co se má vrátit.',
+            ],
+            [
+                'id' => 'inventory',
+                'img' => 'l-equipment',
+                'shape' => 'wide',
+                'title' => 'Sklad a vybavení',
+                'text' => 'Zásoby ubývají s každou hotovou návštěvou; křesla, lampy a přístroje evidujete po kusech.',
+            ],
+            [
+                'id' => 'crm',
+                'img' => 'l-clients',
+                'shape' => 'wide',
+                'title' => 'Karty klientů',
+                'text' => 'Historie, poukazy, platby a poznámky u každého klienta.',
+            ],
+        ],
+        'rail_title' => 'Všechny funkce',
+        'more' => 'Zobrazit všech {n} funkcí',
+        'window' => 'Kalendář na počítači: sloupec pro každého člena týmu',
+        'calc' => [
+            'title' => 'Spočítejte si cenu',
+            'lead' => 'Vyberte délku hostingu a co vaše studio potřebuje. Jde o odhad, ne o nabídku.',
+            'years' => 'Počet let hostingu',
+            'options' => 'Co potřebujete',
+            'result' => 'Váš odhad',
+            'once' => 'Vývoj, jednorázově',
+            'yearly' => 'Hosting za rok',
+            'total' => 'Celkem za zvolené roky',
+            'from' => 'od',
+            'currency' => 'Kč',
+            'proposal' => 'Ocení se v písemné nabídce, v částce výše nejsou:',
+            'cta' => 'Poslat jako poptávku',
+            'note' => 'Nezávazné. Na tomto webu se nic neplatí.',
+        ],
+    ],
+    'fresh' => [
+        'visit' => [
+            [
+                'h' => 'Narozeninová nabídka',
+                'p' => 'Sleva na další rezervaci jednou ročně a přání v Telegramu.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+            [
+                'h' => 'Klienti po termínu',
+                'p' => 'Seznam lidí, kteří přesáhli svůj obvyklý odstup mezi návštěvami. Nic neodejde, dokud nestisknete odeslat.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+        ],
+        'owner' => [
+            [
+                'h' => 'Opakované návštěvy',
+                'p' => 'Naplánujte sérii po jednom až čtyřech týdnech najednou.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+            [
+                'h' => 'Vaše kalendářová aplikace',
+                'p' => 'Rezervace uvidíte v Google, Apple nebo Outlook a obsazený čas ze soukromého kalendáře rezervaci zablokuje.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+        ],
+        'money' => [
+            [
+                'h' => 'Balíčky návštěv',
+                'p' => 'Prodávejte předplacené návštěvy jedné služby; každá rezervace jednu odečte.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+            [
+                'h' => 'Pravidla záloh',
+                'p' => 'Zálohu můžete chtít od nových klientů, od určité ceny nebo u vybraných služeb.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+            [
+                'h' => 'Pro účetní',
+                'p' => 'CSV s ověřenými platbami, vratkami a prodejem poukazů za zvolené období a daňový pomocník pro OSVČ bez DPH.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+        ],
+        'crm' => [
+            [
+                'h' => 'Přeneste si klienty',
+                'p' => 'Naimportujte klienty a dřívější návštěvy z CSV. Stávající záznamy se nepřepisují.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+        ],
+        'website' => [
+            [
+                'h' => 'Upravujte web studia',
+                'p' => 'Texty, obrázky i bloky měníte sami; web se zveřejní až po publikování.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+        ],
+        'inventory' => [
+            [
+                'h' => 'Vybavení a štítky',
+                'p' => 'Sledujte křesla, lampy a přístroje po kusech a tiskněte štítky s QR nebo čárovým kódem.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+        ],
+    ],
 ];

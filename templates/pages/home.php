@@ -34,6 +34,15 @@ $fan = \Pixelite\TemplateCatalog::search([])['items'] ?? []; $n = count($fan); $
   </div>
 </section>
 
+<?php $services = require \Pixelite\Paths::root('config/services.php'); ?>
+<section class="section section--soft" aria-labelledby="offer-title">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h-lg" id="offer-title"><?= e(localized($services['home_title'])) ?></h2></div>
+    <?php require __DIR__ . '/../partials/service-tiles.php' ?>
+    <p class="more"><?= ui_link(url('services'), localized($services['all']), 'ghost') ?></p>
+  </div>
+</section>
+
 <section id="services" class="section" aria-labelledby="services-title">
   <div class="wrap">
     <div class="sec-head">

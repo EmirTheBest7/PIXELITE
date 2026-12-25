@@ -1,0 +1,650 @@
+{
+ "lashes": {
+  "studio": "Lash Studio",
+  "desc": {
+   "en": "Lash extensions and lifting by appointment.",
+   "cs": "Prodlužování a lifting řas na objednání."
+  },
+  "services": [
+   {
+    "en": "Lash extensions – full set",
+    "cs": "Prodloužení řas – nová aplikace",
+    "min": 150,
+    "price": 1800
+   },
+   {
+    "en": "Lash fill",
+    "cs": "Doplnění řas",
+    "min": 75,
+    "price": 1000
+   },
+   {
+    "en": "Lash lift",
+    "cs": "Lifting řas",
+    "min": 60,
+    "price": 900
+   }
+  ],
+  "note": {
+   "en": "A fill needs existing extensions. Without them you may need a full set; the master decides.",
+   "cs": "Doplnění vyžaduje stávající řasy. Jinak může být potřeba nová aplikace."
+  },
+  "name": {
+   "en": "Lashes and brows",
+   "cs": "Řasy a obočí",
+   "ru": "Ресницы и брови",
+   "uk": "Вії та брови"
+  },
+  "h1": {
+   "en": "Online booking for lash studios, inside Telegram",
+   "cs": "Online rezervace pro lash studia přímo v Telegramu",
+   "ru": "Онлайн-запись для лэш-студий прямо в Telegram",
+   "uk": "Онлайн-запис для лаш-студій прямо в Telegram"
+  },
+  "lead": {
+   "en": "Clients book a fill or a new set in a few taps and get a reminder before the visit.",
+   "cs": "Klientky si na pár klepnutí objednají doplnění nebo novou sadu a před návštěvou jim přijde připomínka.",
+   "ru": "Клиентка за пару касаний записывается на коррекцию или новый набор и получает напоминание перед визитом.",
+   "uk": "Клієнтка за кілька дотиків записується на корекцію чи новий набір і отримує нагадування перед візитом."
+  },
+  "moments": {
+   "en": [
+    [
+     "The next fill",
+     "After a visit the client books the next fill from the same chat."
+    ],
+    [
+     "Allergies in view",
+     "Notes about allergies show on the day of the visit."
+    ],
+    [
+     "Deposit for a long set",
+     "Ask for a deposit on long appointments."
+    ]
+   ],
+   "cs": [
+    [
+     "Další doplnění",
+     "Po návštěvě si klientka objedná další termín ve stejném chatu."
+    ],
+    [
+     "Alergie na očích",
+     "Poznámka o alergii se ukáže v den návštěvy."
+    ],
+    [
+     "Záloha u dlouhé aplikace",
+     "U dlouhých termínů můžete chtít zálohu."
+    ]
+   ],
+   "ru": [
+    [
+     "Следующая коррекция",
+     "После визита клиентка записывается снова в том же чате."
+    ],
+    [
+     "Аллергии на виду",
+     "Пометка об аллергии видна в день визита."
+    ],
+    [
+     "Предоплата за долгий набор",
+     "На долгие записи можно брать предоплату."
+    ]
+   ],
+   "uk": [
+    [
+     "Наступна корекція",
+     "Після візиту клієнтка записується знову в тому ж чаті."
+    ],
+    [
+     "Алергії на видноті",
+     "Позначку про алергію видно в день візиту."
+    ],
+    [
+     "Передоплата за довгий набір",
+     "На довгі записи можна брати передоплату."
+    ]
+   ]
+  },
+  "untested": [
+   2
+  ]
+ },
+ "hair": {
+  "studio": "Studio Linka",
+  "desc": {
+   "en": "Cuts and colour by appointment.",
+   "cs": "Střihy a barvení na objednání."
+  },
+  "services": [
+   {
+    "en": "Colour and toning",
+    "cs": "Barvení a tónování",
+    "min": 150,
+    "price": 2200
+   },
+   {
+    "en": "Cut and blow-dry",
+    "cs": "Střih a foukaná",
+    "min": 75,
+    "price": 1000
+   },
+   {
+    "en": "Men’s cut",
+    "cs": "Pánský střih",
+    "min": 30,
+    "price": 550
+   }
+  ],
+  "note": {
+   "en": "The final price of colouring depends on hair length.",
+   "cs": "Cena barvení závisí na délce vlasů."
+  },
+  "name": {
+   "en": "Hair salons",
+   "cs": "Kadeřnictví",
+   "ru": "Парикмахерские",
+   "uk": "Перукарні"
+  },
+  "h1": {
+   "en": "Online booking for hair salons, inside Telegram",
+   "cs": "Online rezervace pro kadeřnictví přímo v Telegramu",
+   "ru": "Онлайн-запись для парикмахерских прямо в Telegram",
+   "uk": "Онлайн-запис для перукарень прямо в Telegram"
+  },
+  "lead": {
+   "en": "Clients pick a cut or colour and a free time, without calling while you work.",
+   "cs": "Klient si vybere střih nebo barvu a volný čas a nevolá vám během práce.",
+   "ru": "Клиент выбирает стрижку или окрашивание и свободное время и не звонит, пока вы работаете.",
+   "uk": "Клієнт обирає стрижку чи фарбування та вільний час і не телефонує, поки ви працюєте."
+  },
+  "moments": {
+   "en": [
+    [
+     "Long colour appointments",
+     "Long services block the right amount of time."
+    ],
+    [
+     "Each stylist’s day",
+     "Every stylist has a column in the calendar."
+    ],
+    [
+     "Questions before the visit",
+     "Ask about hair length or earlier colouring when booking."
+    ]
+   ],
+   "cs": [
+    [
+     "Dlouhé barvení",
+     "Dlouhé služby zaberou správně dlouhý čas."
+    ],
+    [
+     "Den každého kadeřníka",
+     "Každý má v kalendáři svůj sloupec."
+    ],
+    [
+     "Otázky předem",
+     "Při rezervaci se zeptáte na délku vlasů nebo dřívější barvení."
+    ]
+   ],
+   "ru": [
+    [
+     "Долгие окрашивания",
+     "Долгие услуги занимают нужное время."
+    ],
+    [
+     "День каждого мастера",
+     "У каждого мастера своя колонка в календаре."
+    ],
+    [
+     "Вопросы до визита",
+     "При записи можно спросить длину волос или о прошлом окрашивании."
+    ]
+   ],
+   "uk": [
+    [
+     "Довгі фарбування",
+     "Довгі послуги займають потрібний час."
+    ],
+    [
+     "День кожного майстра",
+     "У кожного майстра своя колонка в календарі."
+    ],
+    [
+     "Питання до візиту",
+     "Під час запису можна спитати довжину волосся чи про попереднє фарбування."
+    ]
+   ]
+  }
+ },
+ "barbers": {
+  "studio": "Barber Room",
+  "desc": {
+   "en": "Haircuts and beards by appointment.",
+   "cs": "Střihy a vousy na objednání."
+  },
+  "services": [
+   {
+    "en": "Haircut, beard and hot towel",
+    "cs": "Střih, vousy a horký ručník",
+    "min": 90,
+    "price": 1300
+   },
+   {
+    "en": "Haircut and beard",
+    "cs": "Střih a vousy",
+    "min": 75,
+    "price": 1000
+   },
+   {
+    "en": "Men’s haircut",
+    "cs": "Pánský střih",
+    "min": 45,
+    "price": 600
+   }
+  ],
+  "note": {
+   "en": "Please come a few minutes early.",
+   "cs": "Přijďte prosím o pár minut dřív."
+  },
+  "name": {
+   "en": "Barbershops",
+   "cs": "Barbershopy",
+   "ru": "Барбершопы",
+   "uk": "Барбершопи"
+  },
+  "h1": {
+   "en": "Online booking for barbershops, inside Telegram",
+   "cs": "Online rezervace pro barbershopy přímo v Telegramu",
+   "ru": "Онлайн-запись для барбершопов прямо в Telegram",
+   "uk": "Онлайн-запис для барбершопів прямо в Telegram"
+  },
+  "lead": {
+   "en": "Clients book their cut in the evening or on the way, and you keep your hands on the clippers.",
+   "cs": "Klient si objedná střih večer nebo cestou a vy nepouštíte strojek z ruky.",
+   "ru": "Клиент записывается вечером или по дороге, а вы не отрываетесь от работы.",
+   "uk": "Клієнт записується ввечері чи дорогою, а ви не відриваєтесь від роботи."
+  },
+  "moments": {
+   "en": [
+    [
+     "Choose your barber",
+     "The client picks a person or the first free time."
+    ],
+    [
+     "Regular visits",
+     "A reminder brings the client back for the next cut."
+    ],
+    [
+     "No-show protection",
+     "A deposit can be asked from new clients."
+    ]
+   ],
+   "cs": [
+    [
+     "Vlastní barber",
+     "Klient si vybere člověka nebo první volný čas."
+    ],
+    [
+     "Pravidelné návštěvy",
+     "Připomínka přivede klienta na další střih."
+    ],
+    [
+     "Ochrana před nedorazením",
+     "Od nových klientů můžete chtít zálohu."
+    ]
+   ],
+   "ru": [
+    [
+     "Свой барбер",
+     "Клиент выбирает мастера или первое свободное время."
+    ],
+    [
+     "Регулярные визиты",
+     "Напоминание возвращает клиента на следующую стрижку."
+    ],
+    [
+     "Защита от неявок",
+     "С новых клиентов можно брать предоплату."
+    ]
+   ],
+   "uk": [
+    [
+     "Свій барбер",
+     "Клієнт обирає майстра або перший вільний час."
+    ],
+    [
+     "Регулярні візити",
+     "Нагадування повертає клієнта на наступну стрижку."
+    ],
+    [
+     "Захист від неявок",
+     "З нових клієнтів можна брати передоплату."
+    ]
+   ]
+  },
+  "untested": [
+   2
+  ]
+ },
+ "nails": {
+  "studio": "Nail Bar",
+  "desc": {
+   "en": "Manicure and pedicure by appointment.",
+   "cs": "Manikúra a pedikúra na objednání."
+  },
+  "services": [
+   {
+    "en": "Nail extensions",
+    "cs": "Modeláž nehtů",
+    "min": 150,
+    "price": 1400
+   },
+   {
+    "en": "Gel manicure",
+    "cs": "Gelová manikúra",
+    "min": 75,
+    "price": 1000
+   },
+   {
+    "en": "Pedicure",
+    "cs": "Pedikúra",
+    "min": 60,
+    "price": 850
+   }
+  ],
+  "note": {
+   "en": "Removal of old gel is added as an extra.",
+   "cs": "Sundání starého gelu se přidá jako doplněk."
+  },
+  "name": {
+   "en": "Nail studios",
+   "cs": "Nehtová studia",
+   "ru": "Ногтевые студии",
+   "uk": "Нігтьові студії"
+  },
+  "h1": {
+   "en": "Online booking for nail studios, inside Telegram",
+   "cs": "Online rezervace pro nehtová studia přímo v Telegramu",
+   "ru": "Онлайн-запись для ногтевых студий прямо в Telegram",
+   "uk": "Онлайн-запис для нігтьових студій прямо в Telegram"
+  },
+  "lead": {
+   "en": "Clients book a manicure with add-ons and see the free times themselves.",
+   "cs": "Klientky si objednají manikúru i s doplňky a volné časy vidí samy.",
+   "ru": "Клиентки сами видят свободное время и записываются на маникюр с дополнениями.",
+   "uk": "Клієнтки самі бачать вільний час і записуються на манікюр із доповненнями."
+  },
+  "moments": {
+   "en": [
+    [
+     "Add-ons",
+     "Removal or design adds its own time and price."
+    ],
+    [
+     "Return in three weeks",
+     "A reminder suggests the next visit."
+    ],
+    [
+     "Photos of your work",
+     "Link your portfolio from the first screen."
+    ]
+   ],
+   "cs": [
+    [
+     "Doplňky",
+     "Sundání nebo zdobení přidá čas i cenu."
+    ],
+    [
+     "Za tři týdny znovu",
+     "Připomínka navrhne další termín."
+    ],
+    [
+     "Fotky vaší práce",
+     "Portfolio odkážete hned z první obrazovky."
+    ]
+   ],
+   "ru": [
+    [
+     "Дополнения",
+     "Снятие или дизайн добавляют своё время и цену."
+    ],
+    [
+     "Снова через три недели",
+     "Напоминание предложит следующий визит."
+    ],
+    [
+     "Фото ваших работ",
+     "Портфолио доступно с первого экрана."
+    ]
+   ],
+   "uk": [
+    [
+     "Доповнення",
+     "Зняття чи дизайн додають свій час і ціну."
+    ],
+    [
+     "Знову за три тижні",
+     "Нагадування запропонує наступний візит."
+    ],
+    [
+     "Фото ваших робіт",
+     "Портфоліо доступне з першого екрана."
+    ]
+   ]
+  }
+ },
+ "cosmetics": {
+  "studio": "Skin Studio",
+  "desc": {
+   "en": "Skin care by appointment.",
+   "cs": "Kosmetická péče na objednání."
+  },
+  "services": [
+   {
+    "en": "Deep cleansing",
+    "cs": "Hloubkové čištění",
+    "min": 90,
+    "price": 1500
+   },
+   {
+    "en": "Facial treatment",
+    "cs": "Kosmetické ošetření",
+    "min": 60,
+    "price": 1000
+   },
+   {
+    "en": "Brow shaping",
+    "cs": "Úprava obočí",
+    "min": 30,
+    "price": 400
+   }
+  ],
+  "note": {
+   "en": "Tell us about allergies before your visit.",
+   "cs": "Před návštěvou nám napište o alergiích."
+  },
+  "name": {
+   "en": "Beauty salons",
+   "cs": "Kosmetické salony",
+   "ru": "Косметология",
+   "uk": "Косметологія"
+  },
+  "h1": {
+   "en": "Online booking for beauty salons, inside Telegram",
+   "cs": "Online rezervace pro kosmetické salony přímo v Telegramu",
+   "ru": "Онлайн-запись для косметологов прямо в Telegram",
+   "uk": "Онлайн-запис для косметологів прямо в Telegram"
+  },
+  "lead": {
+   "en": "Clients book treatments and answer your questions before they arrive.",
+   "cs": "Klientky si objednají ošetření a na vaše otázky odpoví ještě před příchodem.",
+   "ru": "Клиентки записываются на процедуры и отвечают на ваши вопросы ещё до визита.",
+   "uk": "Клієнтки записуються на процедури й відповідають на ваші питання ще до візиту."
+  },
+  "moments": {
+   "en": [
+    [
+     "Skin questions",
+     "Collect answers about allergies when booking."
+    ],
+    [
+     "Gift vouchers",
+     "Sell and redeem vouchers inside the app."
+    ],
+    [
+     "Client history",
+     "Past visits and notes are on the client card."
+    ]
+   ],
+   "cs": [
+    [
+     "Otázky k pleti",
+     "Odpovědi o alergiích získáte už při rezervaci."
+    ],
+    [
+     "Dárkové poukazy",
+     "Poukazy prodáte i uplatníte v aplikaci."
+    ],
+    [
+     "Historie klienta",
+     "Minulé návštěvy a poznámky jsou na kartě."
+    ]
+   ],
+   "ru": [
+    [
+     "Вопросы о коже",
+     "Об аллергиях узнаёте уже при записи."
+    ],
+    [
+     "Подарочные сертификаты",
+     "Продавайте и принимайте сертификаты в приложении."
+    ],
+    [
+     "История клиента",
+     "Прошлые визиты и заметки в карте клиента."
+    ]
+   ],
+   "uk": [
+    [
+     "Питання про шкіру",
+     "Про алергії дізнаєтесь уже під час запису."
+    ],
+    [
+     "Подарункові сертифікати",
+     "Продавайте й приймайте сертифікати в застосунку."
+    ],
+    [
+     "Історія клієнта",
+     "Минулі візити й нотатки в картці клієнта."
+    ]
+   ]
+  }
+ },
+ "massage": {
+  "studio": "Massage Room",
+  "desc": {
+   "en": "Massage by appointment.",
+   "cs": "Masáže na objednání."
+  },
+  "services": [
+   {
+    "en": "Deep tissue massage",
+    "cs": "Hloubková masáž",
+    "min": 90,
+    "price": 1350
+   },
+   {
+    "en": "Classic massage",
+    "cs": "Klasická masáž",
+    "min": 60,
+    "price": 1000
+   },
+   {
+    "en": "Back and neck",
+    "cs": "Záda a šíje",
+    "min": 30,
+    "price": 550
+   }
+  ],
+  "note": {
+   "en": "Tell us about health limits before your visit.",
+   "cs": "Před návštěvou nám napište o zdravotních omezeních."
+  },
+  "name": {
+   "en": "Massage",
+   "cs": "Masáže",
+   "ru": "Массаж",
+   "uk": "Масаж"
+  },
+  "h1": {
+   "en": "Online booking for massage studios, inside Telegram",
+   "cs": "Online rezervace pro masážní studia přímo v Telegramu",
+   "ru": "Онлайн-запись для массажных студий прямо в Telegram",
+   "uk": "Онлайн-запис для масажних студій прямо в Telegram"
+  },
+  "lead": {
+   "en": "Clients book while you are with someone else, and breaks between visits stay free.",
+   "cs": "Klienti si rezervují, i když právě masírujete, a přestávky mezi návštěvami zůstanou volné.",
+   "ru": "Клиенты записываются, пока вы заняты, а перерывы между визитами остаются свободными.",
+   "uk": "Клієнти записуються, поки ви зайняті, а перерви між візитами лишаються вільними."
+  },
+  "moments": {
+   "en": [
+    [
+     "Buffer between visits",
+     "Time to change sheets is kept free automatically."
+    ],
+    [
+     "Gift vouchers",
+     "Vouchers for a massage are bought in the app."
+    ],
+    [
+     "Rooms",
+     "Two rooms are never double-booked."
+    ]
+   ],
+   "cs": [
+    [
+     "Pauza mezi klienty",
+     "Čas na výměnu lehátka se drží volný sám."
+    ],
+    [
+     "Dárkové poukazy",
+     "Poukaz na masáž se koupí v aplikaci."
+    ],
+    [
+     "Místnosti",
+     "Dvě místnosti se nikdy nepřekryjí."
+    ]
+   ],
+   "ru": [
+    [
+     "Перерыв между клиентами",
+     "Время на подготовку остаётся свободным само."
+    ],
+    [
+     "Подарочные сертификаты",
+     "Сертификат на массаж покупают в приложении."
+    ],
+    [
+     "Кабинеты",
+     "Два кабинета не бронируются дважды."
+    ]
+   ],
+   "uk": [
+    [
+     "Перерва між клієнтами",
+     "Час на підготовку лишається вільним сам."
+    ],
+    [
+     "Подарункові сертифікати",
+     "Сертифікат на масаж купують у застосунку."
+    ],
+    [
+     "Кабінети",
+     "Два кабінети не бронюються двічі."
+    ]
+   ]
+  }
+ }
+}

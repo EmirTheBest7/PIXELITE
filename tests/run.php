@@ -263,15 +263,17 @@ $page = fn(string $path) => Pixelite\handle($mk('GET', $path))->body;
 $setCo(['COMPANY_NAME' => 'Test s.r.o. & Co', 'COMPANY_ICO' => '012 34 567', 'COMPANY_ADDRESS' => 'Ulice 1, 110 00 Praha', 'COMPANY_DIC' => 'CZ01234567', 'CONTACT_EMAIL' => 'hi@example.cz', 'CONTACT_PHONE' => '+420 111 222 333']);
 foreach (['en', 'cs'] as $l) {
     $h = $page("/$l/");
-    check("footer ($l) shows company name escaped", str_contains($h, 'Test s.r.o. &amp; Co') && !str_contains($h, 'Test s.r.o. & Co'));
+    preg_match('#<address class="footer__company">.*?</address>#s', $h, $fa);
+    check("footer ($l) leaves out company name and registered office (IČO only)", !str_contains($fa[0] ?? '', 'Test s.r.o.') && !str_contains($fa[0] ?? '', 'Ulice 1'));
     check("footer ($l) shows IČO exactly as configured", str_contains($h, '012 34 567'));
-    check("footer ($l) shows address, DIČ, email and phone", str_contains($h, 'Ulice 1, 110 00 Praha') && str_contains($h, 'CZ01234567') && str_contains($h, 'mailto:hi@example.cz') && str_contains($h, 'tel:+420111222333'));
+    check("footer ($l) shows DIČ, email and phone", str_contains($h, 'CZ01234567') && str_contains($h, 'mailto:hi@example.cz') && str_contains($h, 'tel:+420111222333'));
     check("footer ($l) has privacy, cookies, terms and cookie-settings entries", str_contains($h, "href=\"/$l/privacy\"") && str_contains($h, "href=\"/$l/cookies\"") && str_contains($h, "href=\"/$l/terms\"") && str_contains($h, "href=\"/$l/cookies#settings\" data-cookie-settings"));
 }
 check('footer label is localized (IČO / Company ID)', str_contains($page('/cs/'), '>IČO<') && str_contains($page('/en/'), 'Company ID (IČO)'));
 $setCo([]);
 $h = $page('/en/');
-check('missing identity shows visible placeholders, not blanks', substr_count($h, 'class="placeholder"') >= 4);
+preg_match('#<address class="footer__company">.*?</address>#s', $h, $fa);
+check('missing IČO and email show visible placeholders, not blanks', substr_count($fa[0] ?? '', 'class="placeholder"') === 2);
 $setCo(['COMPANY_NAME' => 'Test s.r.o.', 'COMPANY_ICO' => '012 34 567', 'COMPANY_ADDRESS' => 'Ulice 1', 'CONTACT_EMAIL' => 'hi@example.cz']);
 check('footer appears on every public page', (function () use ($page) { foreach (['/en/', '/cs/order', '/en/contact', '/cs/privacy', '/en/cookies', '/cs/terms', '/en/portfolio', '/en/nope'] as $p) { if (!str_contains($page($p), 'footer__company')) return false; } return true; })());
 $pv = $page('/en/privacy');
@@ -485,6 +487,18 @@ check('translation cache restored after the regression test', I18n::load('en')['
 
 check('legal_text fills tokens and falls back to placeholder', (function () use ($setCo) { $setCo(['COMPANY_NAME' => 'X']); I18n::set('en'); return legal_text('{company}/{ico}') === 'X/[to be completed]'; })());
 
+echo "TeleManager+ calculator\n";
+I18n::set('en');
+$cfg = Pixelite\BotCalculator::config();
+check('calculator: base prices come from the published price cards', Pixelite\BotCalculator::base() === ['once' => 10000, 'yearly' => 4750]);
+check('calculator: default and multi-year totals', Pixelite\BotCalculator::estimate(1, [])['total'] === 14750 && Pixelite\BotCalculator::estimate(3, [])['total'] === 24250);
+check('calculator: unknown years and option ids are ignored', Pixelite\BotCalculator::estimate(99, ['evil'])['years'] === 1 && Pixelite\BotCalculator::estimate(99, ['evil'])['ids'] === []);
+check('calculator: an option without a price is listed, never added', (function () { $c = Pixelite\BotCalculator::config(); $c['options']['ai']['once'] = $c['options']['ai']['yearly'] = null; $r = Pixelite\BotCalculator::estimate(1, ['ai'], $c); return $r['unpriced'] === ['ai'] && $r['total'] === 14750; })());
+check('calculator: priced options add to one-time and yearly amounts', (function () use ($cfg) { $cfg['options']['ai'] = ['once' => 1000, 'yearly' => 200] + $cfg['options']['ai']; return Pixelite\BotCalculator::estimate(2, ['ai'], $cfg)['total'] === 11000 + 2 * 4950; })());
+check('calculator: example prices are totalled (AI assistant, 2 years)', Pixelite\BotCalculator::estimate(2, ['ai'])['total'] === 14000 + 2 * 7150);
+check('calculator: every option is labelled in all four languages', (function () use ($cfg) { foreach ($cfg['options'] as $o) { foreach (I18n::LOCALES as $l) { if (trim($o['label'][$l] ?? '') === '') { return false; } } } return true; })());
+check('order form: calculator choices are written from server labels, URL text is ignored', (function () use ($mkq) { $h = Pixelite\handle($mkq('/en/order', ['type' => 'bot', 'years' => '3', 'o_ai' => '1', 'o_evil' => '1', 'description' => 'HACKTEXT']))->body; return preg_match('#<textarea[^>]*id="f-description"[^>]*>(.*?)</textarea>#s', $h, $m) === 1 && str_contains($m[1], 'Years of hosting: 3') && str_contains($m[1], '- AI assistant') && !str_contains($m[1], 'HACKTEXT') && !str_contains($m[1], 'evil'); })());
+check('order form: the request carries the amounts shown, computed on the server', (function () use ($mkq) { $h = Pixelite\handle($mkq('/en/order', ['type' => 'bot', 'years' => '3', 'o_branches' => '1', 'o_ai' => '1', 'total' => '1']))->body; preg_match('#<textarea[^>]*id="f-description"[^>]*>(.*?)</textarea>#s', $h, $m); $t = str_replace("\u{00A0}", ' ', html_entity_decode($m[1] ?? '')); return str_contains($t, 'One-time: 16 500 CZK') && str_contains($t, 'Every year: 8 350 CZK') && str_contains($t, 'Total: 41 550 CZK'); })());
 echo "telegram bots page\n";
 foreach (I18n::LOCALES as $lang) {
     $h = $page("/$lang/telegram-bots");
@@ -572,7 +586,7 @@ check('index.php is layout-agnostic (requires ../src/bootstrap.php relative to i
 check('.htaccess denies dotfiles and data extensions, no listing, rewrites to the front controller', (function () { $h = (string) file_get_contents(Pixelite\Paths::root('public/.htaccess')); return str_contains($h, 'Options -Indexes') && str_contains($h, 'Require all denied') && str_contains($h, 'Deny from all') && str_contains($h, 'RewriteRule ^ index.php [L]'); })());
 
 echo "seo regression\n";
-$seoPaths = ['', 'templates', 'pricing', 'telegram-bots', 'process', 'order', 'contact', 'team', 'careers', 'privacy', 'cookies', 'terms', 'builder'];
+$seoPaths = ['', 'templates', 'pricing', 'services', 'telegram-bots', 'process', 'order', 'contact', 'team', 'careers', 'privacy', 'cookies', 'terms', 'builder'];
 $titles = []; $descs = [];
 foreach (I18n::LOCALES as $lang) {
     foreach ($seoPaths as $pg) {

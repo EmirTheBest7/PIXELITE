@@ -5,12 +5,10 @@
       <div class="col-md-6 col-xs-12">
         <?= logo_mark('footer__img') ?> <span class="footer__title">PIXELITE<span class="footer__light">.cz</span></span>
         <address class="footer__company">
-          <span class="footer__co-name"><?= company_field('name') ?></span><br>
           <span class="footer__co-label"><?= e(t('company.ico')) ?></span> <?= company_field('ico') ?>
 <?php if ($c['dic'] !== ''): ?>
           <span class="footer__sep" aria-hidden="true">·</span> <span class="footer__co-label"><?= e(t('company.dic')) ?></span> <?= e($c['dic']) ?>
 <?php endif ?><br>
-          <span class="footer__co-label"><?= e(t('company.address')) ?></span> <?= company_field('address') ?><br>
 <?php if ($c['register'] !== ''): ?>
           <?= e($c['register']) ?><br>
 <?php endif ?>

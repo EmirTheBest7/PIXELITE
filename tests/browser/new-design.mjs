@@ -245,8 +245,8 @@ try {
     const r = await page.eval(`(() => { const q = (s) => document.querySelector(s); const last = [...document.querySelectorAll('.pill__links li')].pop().getBoundingClientRect().right; const a = q('.pill__login'); return { gap: Math.round(q('.pill__right').getBoundingClientRect().left - last), login: a ? new URL(a.href).pathname : null, vis: !!a && a.getBoundingClientRect().width > 0 }; })()`);
     ok(`desktop pill (${lang}) at 1360 px: a visible Sign in link to /${lang}/login and no collision between the menu items and the right-hand tools`, r.login === `/${lang}/login` && r.vis && r.gap >= 8, JSON.stringify(r));
     await page.tap('.lang-dd__btn'); await sleep(250);
-    const dd = await page.eval(`(() => { const m = document.querySelector('.lang-dd__menu'); const r = m.getBoundingClientRect(); return { open: document.querySelector('[data-lang-dd]').open, items: [...m.querySelectorAll('.lang__link')].map(a => a.textContent.trim()).join('|'), inView: r.right <= innerWidth && r.width > 100 }; })()`);
-    ok(`language dropdown (${lang}): opens with four flagged language names, inside the viewport`, dd.open && dd.inView && dd.items === '\u{1F1EC}\u{1F1E7}English|\u{1F1E8}\u{1F1FF}Čeština|\u{1F1F7}\u{1F1FA}Русский|\u{1F1FA}\u{1F1E6}Українська', JSON.stringify(dd));
+    const dd = await page.eval(`(() => { const m = document.querySelector('.lang-dd__menu'); const r = m.getBoundingClientRect(); return { open: document.querySelector('[data-lang-dd]').open, items: [...m.querySelectorAll('.lang__link')].map(a => a.textContent.trim()).join('|'), flags: [...m.querySelectorAll('img.lang__flag')].filter(i => i.complete && i.naturalWidth > 0).length, inView: r.right <= innerWidth && r.width > 100 }; })()`);
+    ok(`language dropdown (${lang}): opens with four flagged language names, inside the viewport`, dd.open && dd.inView && dd.flags === 4 && dd.items === 'English|Čeština|Русский|Українська', JSON.stringify(dd));
     await page.key('Escape'); await sleep(200);
     ok(`language dropdown (${lang}): Escape closes it`, !(await page.eval(`document.querySelector('[data-lang-dd]').open`)));
     await page.close?.();

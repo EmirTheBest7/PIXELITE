@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Pixelite\Controllers;
 
+use Pixelite\BotCalculator;
 use Pixelite\Csrf;
 use Pixelite\CustomerAuth;
 use Pixelite\Env;
@@ -43,6 +44,9 @@ final class OrderController extends BaseController
             $old['template'] = $tpl;
             $old['project_type'] ??= 'website';
             $old['package'] ??= 'template';   // a gallery design is built as the Template-website package; the visitor can still change it
+        }
+        if ($type === 'bot' && ($text = $this->calculatorSummary($r)) !== '') {
+            $old['description'] = $text;
         }
         if (($c = CustomerAuth::current()) !== null) {   // a signed-in customer does not retype their details
             $old += ['name' => $c['name'], 'email' => $c['email'], 'phone' => $c['phone'], 'company' => $c['company']];
@@ -120,6 +124,31 @@ final class OrderController extends BaseController
         unset($_SESSION['form_ts']);
         unset($_SESSION['_csrf']); // token is single-use per accepted order
         return Response::redirect(url('order/sent'), 303);
+    }
+
+    /** Choices made in the TeleManager+ calculator, written with server labels. Nothing from the URL is copied into the text. */
+    private function calculatorSummary(Request $r): string
+    {
+        $config = BotCalculator::config();
+        $years = (int) $r->query('years');
+        if (!in_array($years, $config['years'], true)) {
+            return '';
+        }
+        $copy = require \Pixelite\Paths::root('config/bots-tm/' . I18n::locale() . '.php');
+        $lines = ['TeleManager+', $copy['present']['calc']['years'] . ': ' . $years];
+        $selected = [];
+        foreach ($config['options'] as $id => $o) {
+            if ($r->query('o_' . $id) === '1') {
+                $lines[] = '- ' . localized($o['label']);
+                $selected[] = $id;
+            }
+        }
+        $sum = BotCalculator::estimate($years, $selected, $config);
+        $k = (require \Pixelite\Paths::root('config/bots-home.php'))[I18n::locale()]['calc'];
+        foreach (['once' => $sum['once'], 'yearly' => $sum['yearly'], 'total' => $sum['total']] as $key => $amount) {
+            $lines[] = $k[$key] . ': ' . BotCalculator::money($amount) . ' ' . $copy['present']['calc']['currency'];
+        }
+        return implode("\n", $lines) . "\n";
     }
 
     /** @param array<string,string> $old @param array<string,string> $errors */

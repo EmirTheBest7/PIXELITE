@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Pixelite\Controllers;
 
+use Pixelite\Design;
+use Pixelite\I18n;
 use Pixelite\Paths;
 use Pixelite\Request;
 use Pixelite\Response;
@@ -20,9 +22,32 @@ final class PageController extends BaseController
         return $this->page('pricing', 'pricing');
     }
 
-    public function bots(): Response
+    public function services(): Response
     {
-        return $this->page('bots', 'telegram-bots');
+        return $this->page('services', 'services', ['services' => require Paths::root('config/services.php')]);
+    }
+
+    /** $slug: null = overview, 'features' = the full list, otherwise a salon type from config/bots-trades.json. */
+    public function bots(Request $r, ?string $slug = null): Response
+    {
+        $trades = json_decode((string) file_get_contents(Paths::root('config/bots-trades.json')), true);
+        if ($slug !== null && $slug !== 'features' && !isset($trades[$slug])) {
+            return \Pixelite\notFound($r);
+        }
+        if ($slug === null) {
+            return $this->page('bots', 'telegram-bots', ['trades' => $trades, 'trade' => null]);
+        }
+        if (Design::isLegacy()) {       // the legacy design has one short bots page
+            return Response::redirect(url('telegram-bots'), 302);
+        }
+        $copy = require Paths::root('config/bots-home.php');
+        $c = $copy[I18n::locale()];
+        if ($slug === 'features') {
+            return $this->page('bots-features', 'telegram-bots/features', [], 200, ['title' => 'TeleManager+ – ' . $c['features_title'] . ' | Pixelite.cz', 'description' => $c['features_lead']]);
+        }
+        $t = $trades[$slug];
+        $say = static fn(array $v): string => (string) ($v[I18n::locale()] ?? $v['en']);
+        return $this->page('bots', 'telegram-bots/' . $slug, ['trades' => $trades, 'trade' => $slug], 200, ['title' => $say($t['h1']) . ' | Pixelite.cz', 'description' => $say($t['lead'])]);
     }
 
     public function process(): Response

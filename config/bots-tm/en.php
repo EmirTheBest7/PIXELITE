@@ -24,6 +24,7 @@ return [
         'staff2' => 'Shows with 2+ staff',
         'loc2' => 'Shows with 2+ locations',
         'ai' => 'Needs an AI key',
+        'new' => 'New, not yet checked live',
         'bank' => 'Needs the bank token',
     ],
     'legend' => [
@@ -757,7 +758,7 @@ return [
     'desk' => [
         'eyebrow' => 'The desktop admin',
         'title' => 'The same app,|full size',
-        'lead' => 'From 900 px wide the admin turns into a floating sidebar with every area, so the front desk can run the day on a computer. Clients always keep the phone layout.',
+        'lead' => 'On a computer the admin opens with every area in a sidebar, so the front desk can run the day there. Clients always keep the phone layout.',
         'label' => 'Desktop screens',
         'items' => [
             [
@@ -769,6 +770,21 @@ return [
                 'img' => 'd-calendar',
                 'label' => 'Calendar',
                 'cap' => 'One column per team member. The grid scrolls inside the page and ends where the sidebar ends.',
+            ],
+            [
+                'img' => 'l-orders',
+                'label' => 'Orders',
+                'cap' => 'Every order with what is paid, what is still open and what has to be returned.',
+            ],
+            [
+                'img' => 'l-clients',
+                'label' => 'Clients',
+                'cap' => 'Client list with contacts, number of visits and the last visit.',
+            ],
+            [
+                'img' => 'l-equipment',
+                'label' => 'Inventory',
+                'cap' => 'Supplies and equipment, with a status and a label code for each thing.',
             ],
             [
                 'img' => 'd-settings',
@@ -930,7 +946,7 @@ return [
             ],
             [
                 'b' => 'Not a cash register',
-                't' => 'PDF receipts are issued, but the app is not a till and has no EET. Supplier ordering stays manual: you order.',
+                't' => 'PDF receipts are issued, but the app is not a till and has no EET. Supplier ordering stays manual: you order. If your business must record sales under EET 2.0 from 1 January 2027, you need a separate register.',
             ],
             [
                 'b' => 'No barcode camera on iPhone',
@@ -947,4 +963,234 @@ return [
         ],
     ],
     'note' => 'Every screen is a demo studio with synthetic data, shown in English.',
+    'present' => [
+        'menu_label' => 'Features',
+        'menu' => [
+            [
+                'title' => 'Bookings',
+                'links' => [
+                    [
+                        'id' => 'clients',
+                        'label' => 'Booking in Telegram',
+                    ],
+                    [
+                        'id' => 'visit',
+                        'label' => 'Reminders and return visits',
+                    ],
+                    [
+                        'id' => 'website',
+                        'label' => 'Booking from your website',
+                    ],
+                ],
+            ],
+            [
+                'title' => 'Team and calendar',
+                'links' => [
+                    [
+                        'id' => 'owner',
+                        'label' => 'Calendar and Today screen',
+                    ],
+                    [
+                        'id' => 'team',
+                        'label' => 'Team, services, branches',
+                    ],
+                    [
+                        'id' => 'ops',
+                        'label' => 'Tasks and checklists',
+                    ],
+                ],
+            ],
+            [
+                'title' => 'Money and clients',
+                'links' => [
+                    [
+                        'id' => 'money',
+                        'label' => 'Payments and receipts',
+                    ],
+                    [
+                        'id' => 'crm',
+                        'label' => 'Client records',
+                    ],
+                    [
+                        'id' => 'inventory',
+                        'label' => 'Stock and supplies',
+                    ],
+                ],
+            ],
+            [
+                'title' => 'Growth',
+                'links' => [
+                    [
+                        'id' => 'ai',
+                        'label' => 'AI assistant',
+                    ],
+                    [
+                        'id' => 'social',
+                        'label' => 'Social posts',
+                    ],
+                    [
+                        'id' => 'price',
+                        'label' => 'Price calculator',
+                    ],
+                ],
+            ],
+        ],
+        'trades' => [
+            'title' => 'For businesses that live by appointments',
+            'note' => 'The reference build is a lash studio. Your bot is set up with your services and only the parts you need.',
+            'items' => [
+                'Lashes and brows',
+                'Hair salons',
+                'Barbershops',
+                'Nail studios',
+                'Cosmetics',
+                'Massage',
+            ],
+        ],
+        'tour' => [
+            'title' => 'See it on the phone', 'lead' => 'Pick a part and the screen changes.', 'pause' => 'Pause', 'play' => 'Play',
+            'items' => [
+                ['img' => 'c-slots', 'label' => 'Booking', 'text' => 'The client picks a service, a day and a free time.'],
+                ['img' => 'a-today', 'label' => 'Today', 'text' => 'The day at a glance: visits, cash, requests waiting for you.'],
+                ['img' => 'a-calendar', 'label' => 'Calendar', 'text' => 'Everyone on the team in one day view.'],
+                ['img' => 'c-card', 'label' => 'Client card', 'text' => 'The client’s own card with payments and vouchers.'],
+                ['img' => 'p-payments', 'label' => 'Payments', 'text' => 'Transfers to check and money to return.'],
+                ['img' => 'p-finance', 'label' => 'Finance', 'text' => 'What was earned, what is unpaid, what is owed.'],
+                ['img' => 'p-tasks', 'label' => 'Tasks', 'text' => 'Team tasks with a deadline and an owner.'],
+                ['img' => 'p-reviews', 'label' => 'Reviews', 'text' => 'Ratings and comments from clients.'],
+            ],
+        ],
+        'cards' => [
+            [
+                'id' => 'owner',
+                'img' => 'd-calendar',
+                'shape' => 'wide',
+                'title' => 'Bookings and calendar',
+                'text' => 'Clients book themselves, and the whole team sits in one calendar.',
+            ],
+            [
+                'id' => 'money',
+                'img' => 'l-orders',
+                'shape' => 'wide',
+                'title' => 'Payments and orders',
+                'text' => 'See what is paid, what is still open and what has to be returned.',
+            ],
+            [
+                'id' => 'inventory',
+                'img' => 'l-equipment',
+                'shape' => 'wide',
+                'title' => 'Stock and equipment',
+                'text' => 'Supplies go down with each finished visit; chairs, lamps and devices are tracked one by one.',
+            ],
+            [
+                'id' => 'crm',
+                'img' => 'l-clients',
+                'shape' => 'wide',
+                'title' => 'Client records',
+                'text' => 'History, vouchers, payments and notes for every client.',
+            ],
+        ],
+        'rail_title' => 'All features',
+        'more' => 'Show all {n} features',
+        'window' => 'The calendar on a computer: one column per team member',
+        'calc' => [
+            'title' => 'Calculate your price',
+            'lead' => 'Choose how long you want hosting and what your studio needs. This is an estimate, not an offer.',
+            'years' => 'Years of hosting',
+            'options' => 'What you need',
+            'result' => 'Your estimate',
+            'once' => 'Development, one-time',
+            'yearly' => 'Hosting, per year',
+            'total' => 'Total for the chosen years',
+            'from' => 'from',
+            'currency' => 'CZK',
+            'proposal' => 'Priced in the written proposal, not included above:',
+            'cta' => 'Send this as a request',
+            'note' => 'Non-binding. No payment is taken on this website.',
+        ],
+    ],
+    'fresh' => [
+        'visit' => [
+            [
+                'h' => 'Birthday offer',
+                'p' => 'A discount on the next booking, once a year, with wishes sent in Telegram.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+            [
+                'h' => 'Overdue clients',
+                'p' => 'A list of people past their usual gap between visits. Nothing is sent until you press send.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+        ],
+        'owner' => [
+            [
+                'h' => 'Recurring visits',
+                'p' => 'Book a series every one to four weeks in one go.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+            [
+                'h' => 'Your own calendar app',
+                'p' => 'Bookings show in Google, Apple or Outlook, and busy time from a private calendar blocks booking.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+        ],
+        'money' => [
+            [
+                'h' => 'Visit packages',
+                'p' => 'Sell prepaid visits of one service; each booking takes one off.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+            [
+                'h' => 'Deposit rules',
+                'p' => 'Ask for prepayment from new clients, above a price, or for chosen services.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+            [
+                'h' => 'For your accountant',
+                'p' => 'A CSV of verified payments, refunds and voucher sales for the dates you choose, plus a tax helper for sole traders without VAT.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+        ],
+        'crm' => [
+            [
+                'h' => 'Bring your clients with you',
+                'p' => 'Import clients and past visits from a CSV. Existing records are not overwritten.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+        ],
+        'website' => [
+            [
+                'h' => 'Edit your studio website',
+                'p' => 'Change texts, pictures and blocks yourself; the site stays off until you publish.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+        ],
+        'inventory' => [
+            [
+                'h' => 'Equipment and labels',
+                'p' => 'Track chairs, lamps and devices one by one, and print QR or barcode labels.',
+                'tags' => [
+                    'new',
+                ],
+            ],
+        ],
+    ],
 ];
